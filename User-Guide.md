@@ -1,6 +1,3 @@
-User Guide
-===
-
 Kopia is a personal cloud backup software optimized for a small network of machines. It allows easy-to-use secure backup and restore using consumer-owned storage. When using Kopia you're in complete control of storage mechanism - data can be backed up to a cloud storage provider or among computers under your control.
 
 The features:
