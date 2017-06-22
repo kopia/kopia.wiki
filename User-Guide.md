@@ -29,3 +29,12 @@ Binary Releases
 ---
 
 If you prefer, you can download a pre-built binary from the [Releases](https://github.com/kopia/kopia/releases). 
+
+Setting Up
+====
+
+We will need to set up a [repository] for storing all the data. Either cloud or local storage may be used. Click on one of the following links for information about provisioning storage using various providers.
+
+
+
+
