@@ -9,6 +9,23 @@ Features
 * ability to mount snapshots as local filesystems
 * flexible expiration and cleanup policies
 
-Operating system support includes Windows, macOS and Linux on x86, x64 and ARM. Kopia is written in [Go](http://golang.org) and is distributed as single executable, so setup and and maintenance overhead is minimal.
+Operating system support includes Windows, macOS and Linux on x86, x64 and ARM. Kopia is distributed as single executable, so setup and and maintenance overhead is minimal.
 
-TODO - write me
+Installation
+====
+
+Installation From Source
+---
+
+To build Kopia from the source code you need the latest version of [Go](https://golang.org/dl/) and run the following commands:
+
+```
+go get github.com/kopia/kopia/cmd/kopia
+```
+
+This will download and compile Kopia and place the binary in `$HOME/go/bin/kopia` (the path may be different if you have changed `GOPATH`). For convenience it's best to place `kopia` executable in a directory that's part of the system `PATH`.
+
+Binary Releases
+---
+
+If you prefer, you can download a pre-built binary from the [Releases](https://github.com/kopia/kopia/releases). 
