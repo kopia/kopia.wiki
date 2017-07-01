@@ -23,10 +23,10 @@ Once connected, you won't be prompted to enter the vault password again. The pas
 $ kopia disconnect
 ```
 
-Connecting to existing vault in local filesystem
+Connecting to existing vault in local directory
 ==
 
-To connect to existing [[Vault]] in Google Cloud Storage use `kopia connect`:
+To connect to existing [[Vault]] use `kopia connect`:
 
 ```shell
 $ kopia connect --vault /tmp/storage
