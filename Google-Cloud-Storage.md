@@ -15,7 +15,7 @@ Preparation
 Creating vault in Google Cloud Storage
 ==
 
-After you install Google Cloud SDK, creating Kopia [[Vault]] in a given storage bucket is as simple as running `kopia create`. You will be prompted to pick a strong password:
+After you install Google Cloud SDK and create a bucket, creating Kopia [[Vault]] in a given storage bucket is as simple as running `kopia create`. You will be prompted to pick a strong password:
 
 ```shell
 $ kopia create --vault gs://kopia-yournickname
