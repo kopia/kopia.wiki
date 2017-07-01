@@ -1,4 +1,4 @@
-Object ID is used to address an object stored in a backup [[Repository]].
+Object ID is used to address an object stored in a [[Repository]].
 
 When objects get stored in a Repository, the user does not pick their identifiers, but instead the repository computes the identifier as a function of the contents of the object itself. Because of that property, the repository achieves data de-duplication: multiple identical objects will have the same object IDs, they can be stored only once, saving upload time and storage space.
 
