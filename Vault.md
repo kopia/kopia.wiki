@@ -56,13 +56,16 @@ Snapshot Blocks
 
 Each snapshot is stored in the Vault in the form of a manifest that includes root [[Object ID]], identifier of a [[Hash Cache]] object and basic statistics and timing information about snapshotting operation.
 
-Snapshots are stored in vault items named `S{sourceID}.{reverseTimestamp}.{random}` for example:
+Snapshots are stored in vault items named `S{sourceID}.{reverseTimestamp}.{random}` where:
 
-`S174c79b68e2b9c3ce710fd0b30ba93da29a114e6.6b35a3bdcabe9c69.7c5e7951bb2d6c18`
+* **sourceID** is a one-way hash of (username,hostname,path) in HMAC mode with a secret derived from the master key.
+* **reverseTimestamp** is hexadecimal value N=2^63-1-(unix timestamp in nanoseconds) with the property that the latest snapshot comes back first in lexicographic sort order.
+* **random** is random 64 bits
 
-This naming convention allows efficient retrieval lookup of snapshots for a known source path.
+For example: `S174c79b68e2b9c3ce710fd0b30ba93da29a114e6.6b35a3bdcabe9c69.7c5e7951bb2d6c18`
 
-Contents of a snapshot manifest are similar to the following:
+This naming convention allows efficient lookup of snapshots for a known source path.
+The contents of a snapshot manifest are encoded using JSON and have the following format:
 ```
 {
   "source": {
