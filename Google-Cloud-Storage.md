@@ -35,7 +35,7 @@ $ kopia disconnect
 Connecting to existing vault in Google Cloud Storage
 ==
 
-To connect to existing [[Vault]] in Google Cloud Storage use:
+To connect to existing [[Vault]] in Google Cloud Storage use `kopia connect`:
 
 ```shell
 $ kopia connect --vault gs://kopia-yournickname
