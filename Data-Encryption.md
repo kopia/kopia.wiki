@@ -1,6 +1,6 @@
 Kopia supports three encryption modes:
 
-* **Unencrypted** - object data in the repository is stored unencrypted
+* **Unencrypted** - object data in the [[Repository]] is stored unencrypted
 
     - This mode is recommended for repositories that are stored in trusted locations
     - Any user with access to of repository **can see the contents of all the files**, although they can't easily find names of files.
