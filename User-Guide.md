@@ -46,7 +46,7 @@ Once a vault has been connected, backing up any directory is as simple as runnin
 ```shell
 $ kopia backup src/github.com/kopia/kopia
 Root: D73db96a539ddc9054633fae40a972e42
-Key: v5955175662c099f4
+Key: v2d9ea902d83bb5dc
 ```
 
 Kopia snapshots are incremental, so the next snapshots of the same directory will be very quick and will upload almost no data to the cloud. Because the data has not changed, the object ID and backup keys will be identical:
@@ -54,7 +54,7 @@ Kopia snapshots are incremental, so the next snapshots of the same directory wil
 ```shell
 $ kopia backup src/github.com/kopia/kopia
 Root: D73db96a539ddc9054633fae40a972e42
-Key: v5955175662c099f4
+Key: v2d9ea902d83bb5dc
 ```
 
 Backup History
