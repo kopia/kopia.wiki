@@ -9,7 +9,7 @@ Kopia supports three encryption modes:
 
 * **Single-key encryption** - object data is encrypted using shared key
 
-    - Encryption key is shared among users and stored in each user's [[Vault]]
+    - Encryption key is shared among users and protected in each user's [[Vault]]
     - Any user with access to repository and the shared key **can decrypt all files**, although they can't easily find names of files.
     - Per-object initialization vector (synthetic IV, or SIV) is derived from the object contents and a secret that is also stored in the vault.
     - Object identifiers are typically short, for example: `Da76999788386641a3ec798554f1fe7e6`.
