@@ -1,1 +1,2 @@
-Welcome to the kopia wiki!
+Get started by following the [[User Guide]].
+
