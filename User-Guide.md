@@ -47,7 +47,7 @@ Once a vault has been connected, backing up any directory is as simple as runnin
 $ kopia backup src/github.com/kopia/kopia
 ```
 
-At the end of a backup, Kopia will print some statistics:
+At the end of a backup, Kopia will print some statistics and [[Object ID]] and [[Backup Key]] that can be used to quickly access the backup data:
 
 ```
 Root: D73db96a539ddc9054633fae40a972e42
