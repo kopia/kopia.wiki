@@ -1,4 +1,4 @@
-Kopia can store backups in [Google Cloud Storage](http://cloud.google.com/storage) buckets, which are highly available, cheap storage solution that scales to virtually unlimited number of objects. You can choose between buckets of various durability and availability, located in any of Google regions around the world.
+Kopia can store backups in [Google Cloud Storage](http://cloud.google.com/storage) buckets, which are highly available, cheap storage solution that scales to virtually unlimited number of objects. You can choose between buckets of various durability and availability, located in any of Google Cloud regions around the world.
 
 Kopia uses single bucket for all contents of [[Vault]] and [[Repository]].
 
