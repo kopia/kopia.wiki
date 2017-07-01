@@ -53,3 +53,49 @@ One encrypted block is of particular importance, the block named `repo`, which d
 
 Snapshot Blocks
 ---
+
+Each snapshot is stored in the Vault in the form of a manifest that includes root [[Object ID]], identifier of a [[Hash Cache]] object and basic statistics and timing information about snapshotting operation.
+
+Snapshots are stored in vault items named `S{sourceID}.{reverseTimestamp}.{random}` for example:
+
+`S174c79b68e2b9c3ce710fd0b30ba93da29a114e6.6b35a3bdcabe9c69.7c5e7951bb2d6c18`
+
+This naming convention allows efficient retrieval lookup of snapshots for a known source path.
+
+Contents of a snapshot manifest are similar to the following:
+```
+{
+  "source": {
+    "host": "master",
+    "userName": "root",
+    "path": "/Volumes/Games"
+  },
+  "description": "",
+  "startTime": "2017-06-21T23:01:05.485185942-07:00",
+  "endTime": "2017-06-21T23:01:05.885283002-07:00",
+  "handle": "v88acf432955f2d70",
+  "root": "D5e5a5ec24e0f39befc30c7fbef51fd52",
+  "hashCache": "DH0f702efcf8720bfb5fa23c23f04a748f",
+  "stats": {
+    "repo": {
+      "readBytes": 1392,
+      "decryptedBytes": 1392,
+      "hashedBytes": 4080,
+      "readBlocks": 1,
+      "checkedBlocks": 2,
+      "hashedBlocks": 2,
+      "presentBlocks": 2,
+      "validBlocks": 1
+    },
+    "dirCount": 3,
+    "fileCount": 9,
+    "totalSize": 23185622,
+    "bundleCount": 1,
+    "totalBundleSize": 10475,
+    "cachedDirectories": 0,
+    "cachedFiles": 10,
+    "nonCachedDirectories": 3,
+    "nonCachedFiles": 0
+  }
+}
+```
