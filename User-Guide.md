@@ -41,57 +41,20 @@ We will need to set up a [[Vault]] and [[Repository]] for storing all the data. 
 Backing Up
 ===
 
-Once a vault has been connected, backing up any directory is as simple as running `kopia backup` with a directory or file name:
+Once a vault has been connected, backing up any directory is as simple as running `kopia backup` with a directory or file name. At the end of a backup, Kopia will print [[Object ID]] and [[Backup Key]] that can be used to quickly access the backup data:
 
 ```shell
 $ kopia backup src/github.com/kopia/kopia
-```
-
-At the end of a backup, Kopia will print some statistics and [[Object ID]] and [[Backup Key]] that can be used to quickly access the backup data:
-
-```
 Root: D73db96a539ddc9054633fae40a972e42
-Hash Cache: DH5c884b2ab772ddf0c00144d4d67cb21c
 Key: v5955175662c099f4
-{
-  "source": {
-    "host": "macbook-pro",
-    "userName": "jarek",
-    "path": "/Users/jarek/Projects/Kopia/src/github.com/kopia/kopia"
-  },
-  "description": "",
-  "startTime": "2017-06-30T22:30:01.712090435-07:00",
-  "endTime": "2017-06-30T22:30:04.637709885-07:00",
-  "handle": "v5955175662c099f4",
-  "root": "D73db96a539ddc9054633fae40a972e42",
-  "hashCache": "DH5c884b2ab772ddf0c00144d4d67cb21c",
-  "stats": {
-    "repo": {
-      "writtenBytes": 8484914,
-      "encryptedBytes": 8484914,
-      "hashedBytes": 8485154,
-      "writtenBlocks": 298,
-      "checkedBlocks": 299,
-      "hashedBlocks": 299,
-      "presentBlocks": 1
-    },
-    "dirCount": 302,
-    "fileCount": 4,
-    "totalSize": 7951056,
-    "bundleCount": 292,
-    "totalBundleSize": 2476285,
-    "cachedDirectories": 0,
-    "cachedFiles": 0,
-    "nonCachedDirectories": 302,
-    "nonCachedFiles": 296
-  }
-}
 ```
 
-Kopia backups are incremental, so the next backup of the same directory will be very quick:
+Kopia snapshots are incremental, so the next snapshots of the same directory will be very quick and will upload almost no data to the cloud. Because the data has not changed, the object ID and backup keys will be identical:
 
 ```shell
 $ kopia backup src/github.com/kopia/kopia
+Root: D73db96a539ddc9054633fae40a972e42
+Key: v5955175662c099f4
 ```
 
 Backup History
