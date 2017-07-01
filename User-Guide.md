@@ -33,8 +33,7 @@ If you prefer, you can download a pre-built binary from the [Releases](https://g
 Setting Up
 ====
 
-We will need to set up a [repository] for storing all the data. Either cloud or local storage may be used. Click on one of the following links for information about provisioning storage using various providers.
+We will need to set up a [[Repository]] for storing all the data. Either cloud or local storage may be used. Click on one of the following links for information about provisioning storage using various providers.
 
-
-
-
+* [[ Google Cloud Storage ]]
+* [[ Local Filesystem ]]
