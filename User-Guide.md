@@ -20,7 +20,7 @@ Installation From Source
 To build Kopia from the source code you need the latest version of [Go](https://golang.org/dl/) and run the following commands:
 
 ```
-go get github.com/kopia/kopia/cmd/kopia
+go get github.com/kopia/kopia
 ```
 
 This will download and compile Kopia and place the binary in `$HOME/go/bin/kopia` (the path may be different if you have changed `GOPATH`). For convenience it's best to place `kopia` executable in a directory that's part of the system `PATH`.
