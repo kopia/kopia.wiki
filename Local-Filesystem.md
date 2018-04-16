@@ -17,10 +17,10 @@ Once connected, you won't be prompted to enter the repository password again. Th
 $ kopia repository disconnect
 ```
 
-Connecting to existing repository in Google Cloud Storage
+Connecting to existing repository in Local Filesystem
 ==
 
-To connect to existing [[Repository]] in Google Cloud Storage use `kopia repository connect filesystem`:
+To connect to existing [[Repository]] in local filesystem use `kopia repository connect filesystem`:
 
 ```shell
 $ kopia repository connect filesystem --path path-to-directory
