@@ -43,7 +43,7 @@ We will need to set up a [[Vault]] and [[Repository]] for storing all the data. 
 Backing Up
 ===
 
-Once a [[Repository]] has been connected, backing up any directory is as simple as running `kopia snapshot` with a directory or file name. At the end of a backup, Kopia will print [[Object ID]] that can be used to quickly access the snapshot:
+Once a [[Repository]] has been connected, backing up any directory is as simple as running `kopia snapshot create` with a directory or file name. At the end of a backup, Kopia will print [[Object ID]] that can be used to quickly access the snapshot:
 
 ```shell
 $ kopia snapshot create src/github.com/kopia/kopia
