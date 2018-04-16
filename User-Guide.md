@@ -57,7 +57,7 @@ $ kopia snapshot create src/github.com/kopia/kopia
 D73db96a539ddc9054633fae40a972e42
 ```
 
-Backup History
+Snapshot History
 ===
 
 A history of any directory or file that has been backed up can be retrieved by `kopia snapshot list <path>`:
