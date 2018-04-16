@@ -32,7 +32,7 @@ Once connected, you won't be prompted to enter the vault password again. The pas
 $ kopia repository disconnect
 ```
 
-Connecting to existing vault in Google Cloud Storage
+Connecting to existing repository in Google Cloud Storage
 ==
 
 To connect to existing [[Repository]] in Google Cloud Storage use `kopia repository connect google`:
