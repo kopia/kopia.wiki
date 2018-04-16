@@ -2,20 +2,15 @@ Object ID is used to address an object stored in a [[Repository]].
 
 When objects get stored in a Repository, the user does not pick their identifiers, but instead the repository computes the identifier as a function of the contents of the object itself. Because of that property, the repository achieves data de-duplication: multiple identical objects will have the same object IDs, they can be stored only once, saving upload time and storage space.
 
-* For very small binary objects (up to few kilobytes), the object identifier is `B` followed by base-64 encoded contents of the object.
+There are two types of objects: Direct and Indirect Objects
 
-    **EXAMPLE:** An object with 4 bytes `01 02 03 04` has identifier `BAQIDBA`.
+Small objects, such as text files, JPEG images with sizes not exceeding few megabytes are usually stored as **Direct Objects** which are represented by a single [[Block]]. Direct objects have identifiers starting with `D`.
 
-* For very small text objects (ASCII files,  up to few kilobytes), the object identifier is `T` followed by the contents of the object.
+Larger objects, such as video or database files become as **Indirect Objects** and are dynamically split into several Direct Objects + another Direct Object object that lists them (called **Index Object**). Indirect objects have identifiers starting with `I` followed by the name of the index object (which typically starts with `D` but in extreme cases could be indirect as well).
 
-    **EXAMPLE:** The text `quick brown fox` has identifier `Tquick brown fox`
+For example:
 
-* For medium-sized objects (less than about 20MB), Kopia applies [cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) to compute the message digest (typically 128-512 bits long), and stores the object contents in a **Block** whose name is the digest. Object for medium-sized objects is `D{digest}`.
+* `D44bc41f66eae10a6bfce26b7d3485d07` is a valid identifier of a Direct Object
+* `ID065b643809cc0718ed46b4f8b944b63a` is a valid identifier of an Indirect Object
 
-    **EXAMPLE:** `Da76999788386641a3ec798554f1fe7e6` could be an identifier of an object whose cryptographic hash is a76999788386641a3ec798554f1fe7e6.
-
-* Larger objects are split into chunks of 20MB which get stored as medium-sized objects. The list of object IDs representing chunks is then stored in JSON object known as Indirect Object, which is also stored in a repository. The resulting object ID is `I{digest of list object}`. Even assuming very long object IDs of 128 bytes, this scheme allows storing of upwards of 120000 object references in an Indirect object. This in turns allows representing objects of maximum size of over 2 terabytes or more.
-
-* Sometimes smaller objects are combined into bundles. This allows all small files in a directory to be stored in a single medium-sized object. In order to refer to sections of the bundle objects `S{offset},{length},{bundle}` is used.
-
-    **EXAMPLE:** `S2000,5000,Da76999788386641a3ec798554f1fe7e6` refers to a section of `Da76999788386641a3ec798554f1fe7e6` from byte 2000 till 6999
+Note that `D065b643809cc0718ed46b4f8b944b63a` is also a valid identifier of an Index Object of `ID065b643809cc0718ed46b4f8b944b63a`
