@@ -36,105 +36,41 @@ Setting Up
 We will need to set up a [[Vault]] and [[Repository]] for storing all the data. Either cloud or local storage may be used. Click on one of the following links for information about provisioning storage using various providers.
 
 * [[ Google Cloud Storage ]]
-* [[ Local Filesystem ]]
+* [[ Filesystem ]] - local or remote filesystem mounted locally
+* [[ Amazon S3 ]] or another service implementing S3 API (e.g. [minio.io](https://minio.io))
+* [[ WebDAV ]] - any service implementing WebDAV API
 
 Backing Up
 ===
 
-Once a vault has been connected, backing up any directory is as simple as running `kopia backup` with a directory or file name. At the end of a backup, Kopia will print [[Object ID]] and [[Backup Key]] that can be used to quickly access the backup data:
+Once a [[Repository]] has been connected, backing up any directory is as simple as running `kopia snapshot` with a directory or file name. At the end of a backup, Kopia will print [[Object ID]] that can be used to quickly access the snapshot:
 
 ```shell
-$ kopia backup src/github.com/kopia/kopia
-Root: D73db96a539ddc9054633fae40a972e42
-Key: v2d9ea902d83bb5dc
+$ kopia snapshot create src/github.com/kopia/kopia
+D73db96a539ddc9054633fae40a972e42
 ```
 
 Kopia snapshots are incremental, so the next snapshots of the same directory will be very quick and will upload almost no data to the cloud. Because the data has not changed, the object ID and backup keys will be identical:
 
 ```shell
-$ kopia backup src/github.com/kopia/kopia
-Root: D73db96a539ddc9054633fae40a972e42
-Key: v2d9ea902d83bb5dc
+$ kopia snapshot create src/github.com/kopia/kopia
+D73db96a539ddc9054633fae40a972e42
 ```
 
 Backup History
 ===
 
-A history of any directory or file that has been backed up can be retrieved by `kopia backups <path>`:
+A history of any directory or file that has been backed up can be retrieved by `kopia snapshot list <path>`:
 
 ```shell
-$ kopia backups src/github.com/kopia/kopia
+$ kopia snapshot list src/github.com/kopia/kopia
 
 jarek@macbook-pro:/Users/jarek/Projects/Kopia/src/github.com/kopia/kopia
-  v5955175662c099f4 2017-06-30 22:30:01 PDT       8 MB (+8.5 MB)
-  v2d9ea902d83bb5dc 2017-06-30 22:36:16 PDT       8 MB (+74.8 KB)
-  v2d9ea902d83bb5dc 2017-06-30 22:36:56 PDT       8 MB (no change)
+  2018-03-14 18:17:42 PDT Dea1c95667c41f90d3969265cc454c14a 82.7 MB 
+  2018-03-19 13:42:59 PDT D85324433e55a41ba24156f999c1f1d54 102.6 MB (+19.9 MB)
+
 ```
 
-For each backup, a backup key is displayed along with time, total and incremental backup size. Any two backups with the same key (`v2d9ea902d83bb5dc` in the above example) are exactly identical.
+For each snapshot, a timestamp, [[Object ID]] plus total and incremental snapshot size are displayed. Any two backups with the same key object ID are exactly identical.
 
-Accessing backups
-===
-
-Let's list contents of a backup @22:36:
-
-```shell
-$ kopia ls -l v2d9ea902d83bb5dc
-drwxr-xr-x         0 30 Jun 17 22:34:26 .git                 <inline text content>
--rw-r--r--        96 17 Jun 17 15:59:04 .gitignore           S0,96,Dc548d4ebe247b5803495c4031aa3ee61
--rw-r--r--       930 20 Aug 16 17:24:16 .travis.yml          S96,930,Dc548d4ebe247b5803495c4031aa3ee61
-drwxr-xr-x         0 17 Jun 17 15:09:24 .vscode              <inline text content>
--rw-r--r--     10763 12 Jun 16 17:15:11 LICENSE              S1026,10763,Dc548d4ebe247b5803495c4031aa3ee61
--rw-r--r--      2733 17 Jun 17 12:05:12 Makefile             S11789,2733,Dc548d4ebe247b5803495c4031aa3ee61
--rw-r--r--      4740 30 Nov 16 21:20:45 README.md            S14522,4740,Dc548d4ebe247b5803495c4031aa3ee61
-drwxr-xr-x         0 29 Jan 17 07:39:19 blob                 <inline text content>
-drwxr-xr-x         0 29 Jan 17 07:39:19 cmd                  <inline binary content>
--rw-r--r--      3839 04 Feb 17 21:48:22 connection.go        S19262,3839,Dc548d4ebe247b5803495c4031aa3ee61
--rwxr-xr-x       232 12 Jun 16 17:15:11 coverage.sh          S23101,232,Dc548d4ebe247b5803495c4031aa3ee61
-drwxr-xr-x         0 21 Jun 17 06:46:59 doc                  <inline text content>
-drwxr-xr-x         0 30 Jan 17 20:59:54 fs                   <inline text content>
-drwxr-xr-x         0 25 Sep 16 16:27:28 fuse                 <inline text content>
-drwxr-xr-x         0 30 Jan 17 19:37:15 internal             <inline text content>
-drwxr-xr-x         0 20 Feb 17 18:10:04 repo                 <inline text content>
-drwxr-xr-x         0 18 Jun 17 12:56:19 snapshot             <inline text content>
-drwxr-xr-x         0 18 Jun 17 12:29:31 vault                <inline text content>
-```
-
-You can look at contents of files by using `kopia show` and pass the [[Object ID]]:
-
-```shell
-$ kopia show S96,930,Dc548d4ebe247b5803495c4031aa3ee61
-<displays contents of .travis.yml>
-```
-You can descend into directories:
-
-```shell
-$ kopia ls -l v2d9ea902d83bb5dc/vault
--rw-r--r--      1860 28 Sep 16 16:50:58 creds.go             S0,1860,D45f709202f6f7bf9337ebf80c8bcfd4c
--rw-r--r--       141 13 Jun 16 20:35:06 doc.go               S1860,141,D45f709202f6f7bf9337ebf80c8bcfd4c
--rw-r--r--       346 28 Sep 16 16:50:48 format.go            S2001,346,D45f709202f6f7bf9337ebf80c8bcfd4c
--rw-r--r--      1535 28 Jan 17 21:24:01 objectid_storage.go  S2347,1535,D45f709202f6f7bf9337ebf80c8bcfd4c
--rw-r--r--       233 25 Aug 16 23:10:55 reader.go            S3882,233,D45f709202f6f7bf9337ebf80c8bcfd4c
--rw-r--r--      9782 18 Jun 17 12:29:31 vault.go             S4115,9782,D45f709202f6f7bf9337ebf80c8bcfd4c
--rw-r--r--      7046 28 Jan 17 21:24:01 vault_test.go        S13897,7046,D45f709202f6f7bf9337ebf80c8bcfd4c
--rw-r--r--       110 12 Jun 16 17:15:11 writer.go            S20943,110,D45f709202f6f7bf9337ebf80c8bcfd4c
-````
-
-And view contents of directory entries:
-
-```shell
-$ kopia ls -l v2d9ea902d83bb5dc/vault
--rw-r--r--      1860 28 Sep 16 16:50:58 creds.go             S0,1860,D45f709202f6f7bf9337ebf80c8bcfd4c
--rw-r--r--       141 13 Jun 16 20:35:06 doc.go               S1860,141,D45f709202f6f7bf9337ebf80c8bcfd4c
--rw-r--r--       346 28 Sep 16 16:50:48 format.go            S2001,346,D45f709202f6f7bf9337ebf80c8bcfd4c
--rw-r--r--      1535 28 Jan 17 21:24:01 objectid_storage.go  S2347,1535,D45f709202f6f7bf9337ebf80c8bcfd4c
--rw-r--r--       233 25 Aug 16 23:10:55 reader.go            S3882,233,D45f709202f6f7bf9337ebf80c8bcfd4c
--rw-r--r--      9782 18 Jun 17 12:29:31 vault.go             S4115,9782,D45f709202f6f7bf9337ebf80c8bcfd4c
--rw-r--r--      7046 28 Jan 17 21:24:01 vault_test.go        S13897,7046,D45f709202f6f7bf9337ebf80c8bcfd4c
--rw-r--r--       110 12 Jun 16 17:15:11 writer.go            S20943,110,D45f709202f6f7bf9337ebf80c8bcfd4c
-````
-
-```shell
-$ kopia show S2001,346,D45f709202f6f7bf9337ebf80c8bcfd4c
-<contents of format.go>
 ```
